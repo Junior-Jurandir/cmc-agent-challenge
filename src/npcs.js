@@ -79,6 +79,15 @@ export function makeNPC(THREE, name, role, colorIdx, x, z, isLead) {
   }
 
   if (isLead) {
+    // Balão "!" acima do líder, como no build estático
+    const bc = document.createElement('canvas'); bc.width = 160; bc.height = 160;
+    const bg = bc.getContext('2d');
+    bg.fillStyle = '#ffffff'; bg.beginPath(); bg.arc(80, 70, 56, 0, 7); bg.fill();
+    bg.beginPath(); bg.moveTo(62, 116); bg.lineTo(52, 150); bg.lineTo(92, 120); bg.fill();
+    bg.fillStyle = '#d97706'; bg.font = 'bold 62px sans-serif'; bg.textAlign = 'center'; bg.fillText('!', 80, 92);
+    const btex = new THREE.CanvasTexture(bc); btex.colorSpace = THREE.SRGBColorSpace;
+    const bubble = new THREE.Sprite(new THREE.SpriteMaterial({ map: btex, transparent: true, depthWrite: false }));
+    bubble.scale.set(0.7, 0.7, 1); bubble.position.set(0, 2.2, 0); g.add(bubble);
     // Distintivo dourado no peito
     const badge = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 0.05), std(0xfacc15, { emissive: 0x664400, roughness: 0.3, metalness: 0.6 }));
     badge.position.set(0, 1.06, 0.33); g.add(badge);

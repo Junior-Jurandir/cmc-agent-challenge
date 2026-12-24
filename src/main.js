@@ -17,8 +17,8 @@ function initFallback(){
   const ctx=cv.getContext('2d');
   function iso(x,y,z){ return [450+(x-z)*28, 300+(x+z)*14-y*28]; }
   function draw(){
-    ctx.clearRect(0,0,900,520); ctx.fillStyle='#9cc3e8'; ctx.fillRect(0,0,900,520);
-    ctx.fillStyle='#69a85c'; ctx.fillRect(0,380,900,140);
+    ctx.clearRect(0,0,900,520); ctx.fillStyle='#9fd4f2'; ctx.fillRect(0,0,900,520);
+    ctx.fillStyle='#7fb069'; ctx.fillRect(0,380,900,140);
     DEPARTMENTS.forEach((d,i)=>{
       const y=i*1.7; const [cx,cy]=iso(0,y,0);
       ctx.fillStyle='#'+d.color.toString(16).padStart(6,'0');
