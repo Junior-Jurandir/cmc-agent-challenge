@@ -1,35 +1,63 @@
 # Os 21 desafios
 
-Três desafios por departamento. Em cada um, a solução Microsoft só é revelada depois da decisão do jogador.
+Três por departamento. No jogo, a solução Microsoft só aparece depois da decisão. **Este arquivo contém as respostas.**
 
-| ID | Departamento | Desafio | Solução Microsoft recomendada |
+## 1º andar: Tecnologia da Informação
+
+| Desafio | Abordagem recomendada | Solução Microsoft | Complexidade |
 | --- | --- | --- | --- |
-| ti-1 | TI | Central de suporte inteligente | Agente de suporte no Copilot Studio |
-| ti-2 | TI | Automação de solicitações | Fluxo de solicitações com Agent Flows e Power Automate |
-| ti-3 | TI | Investigação de incidentes | Agente de investigação assistida |
-| rh-1 | RH | Assistente de políticas internas | Assistente de políticas no Agent Builder |
-| rh-2 | RH | Onboarding inteligente | Agente de onboarding no Copilot Studio |
-| rh-3 | RH | Desenvolvimento profissional | Agente de desenvolvimento no Microsoft 365 Copilot |
-| fin-1 | Financeiro | Análise de despesas | Agente de análise de despesas |
-| fin-2 | Financeiro | Cobrança e inadimplência | Agente de preparação de cobrança |
-| fin-3 | Financeiro | Fechamento financeiro | Agente de acompanhamento de fechamento |
-| mkt-1 | Marketing | Produção de campanhas | Copiloto de produção de campanhas |
-| mkt-2 | Marketing | Monitoramento de campanhas | Agente de monitoramento de campanhas |
-| mkt-3 | Marketing | Inteligência competitiva | Agente de inteligência competitiva |
-| com-1 | Comercial | Preparação para reuniões | Agente de preparação de reuniões |
-| com-2 | Comercial | Atualização de oportunidades | Agente de atualização de oportunidades |
-| com-3 | Comercial | Acompanhamento de propostas | Agente de acompanhamento de propostas |
-| pre-1 | Pré-vendas | Descoberta técnica | Agente de descoberta técnica |
-| pre-2 | Pré-vendas | Assistente de arquitetura | Assistente de arquitetura no Copilot Studio |
-| pre-3 | Pré-vendas | Preparação de demonstrações | Agente de preparação de demonstrações |
-| dir-1 | Diretoria | Briefing executivo | Agente de briefing executivo |
-| dir-2 | Diretoria | Acompanhamento de indicadores | Agente de acompanhamento de indicadores |
-| dir-3 | Diretoria | Gestão de riscos | Agente de gestão de riscos |
+| Central de suporte inteligente | Agente de suporte com base aprovada e transbordo | Agente de help desk no Copilot Studio | Média |
+| Automação de solicitações | Fluxo de regras fixas com aprovação registrada | Fluxo de solicitações com aprovação no Power Automate | Baixa |
+| Investigação de incidentes | Agente que investiga e propõe a correção | Investigação assistida com Azure SRE Agent | Média |
+
+## 2º andar: Recursos Humanos
+
+| Desafio | Abordagem recomendada | Solução Microsoft | Complexidade |
+| --- | --- | --- | --- |
+| Assistente de políticas internas | Agente de conhecimento restrito às políticas oficiais | Agente de políticas no Agent Builder | Baixa |
+| Onboarding inteligente | Processo orquestrado com agente de apoio | Workflow de admissão com agente de boas-vindas | Média |
+| Desenvolvimento profissional | Perfil validado pela pessoa e sugestões guiadas | Aprendizagem personalizada com People Skills e Learning Agent | Média |
+
+## 3º andar: Financeiro
+
+| Desafio | Abordagem recomendada | Solução Microsoft | Complexidade |
+| --- | --- | --- | --- |
+| Análise de despesas | Extração com regra de política e exceções | Workflow de despesas com extração de documentos | Média |
+| Cobrança e inadimplência | Preparação assistida de cobranças com revisão do analista | Preparação diária de cobranças com revisão humana | Média |
+| Fechamento financeiro | Checklist orquestrado com conciliação assistida | Orquestração do fechamento com conciliação assistida | Alta |
+
+## 4º andar: Marketing
+
+| Desafio | Abordagem recomendada | Solução Microsoft | Complexidade |
+| --- | --- | --- | --- |
+| Produção de campanhas | Agente de redação fundamentado no guia de marca | Agente redator da marca no Agent Builder | Baixa |
+| Monitoramento de campanhas | Métricas unificadas, regras de alerta e IA | Monitoramento diário com Power BI e workflow | Média |
+| Inteligência competitiva | Pesquisa profunda assistida, com fontes | Pesquisa competitiva com o agente Researcher | Baixa |
+
+## 5º andar: Pré-vendas
+
+| Desafio | Abordagem recomendada | Solução Microsoft | Complexidade |
+| --- | --- | --- | --- |
+| Descoberta técnica | Agente guia com perguntas adaptáveis e registro | Agente guia de descoberta no Copilot Studio | Média |
+| Assistente de arquitetura | Sistema multiagente em código, com avaliação | Assistente multiagente no Microsoft Foundry | Alta |
+| Preparação de demonstrações | Biblioteca curada e criação assistida | Demonstrações com biblioteca curada e Copilot no PowerPoint | Baixa |
+
+## 6º andar: Comercial
+
+| Desafio | Abordagem recomendada | Solução Microsoft | Complexidade |
+| --- | --- | --- | --- |
+| Preparação para reuniões | Assistente de vendas integrado ao CRM e à agenda | Preparação de reunião com o agente de Vendas | Baixa |
+| Atualização de oportunidades | Sugestões das conversas com aceite do vendedor | Atualização assistida do CRM com o agente de Vendas | Baixa |
+| Acompanhamento de propostas | Agente proativo que propõe o próximo passo | Agente proativo de acompanhamento no Copilot Studio | Média |
+
+## 7º andar: Diretoria Executiva
+
+| Desafio | Abordagem recomendada | Solução Microsoft | Complexidade |
+| --- | --- | --- | --- |
+| Briefing executivo | Assistente pessoal agendado, com o acesso dela | Briefing diário com tarefa agendada no Copilot | Baixa |
+| Acompanhamento de indicadores | Agente analítico sobre o modelo oficial de indicadores | Agente analítico no Copilot Studio sobre o Power BI | Média |
+| Gestão de riscos | Agente coordenador, agentes das áreas e governança | Agentes conectados com governança pelo Agent 365 | Alta |
 
 ## Estrutura de cada desafio
 
-Cada desafio em `src/challenges.js` contém: contexto, problema, objetivo, quatro cartões de investigação (processo atual, dificuldades, sistemas envolvidos, dados e restrições), três alternativas com explicação, resposta recomendada, justificativa, aprendizado principal e a solução Microsoft com nome, produtos, funcionamento, complexidade, benefícios, segurança, fluxo visual em etapas e referências do Microsoft Learn.
-
-## Produtos Microsoft usados
-
-Microsoft 365 Copilot, Agent Builder, Microsoft Copilot Studio, Agent Flows, Power Automate, Microsoft Graph, SharePoint, Dataverse, Microsoft Foundry e Agent 365. As referências apontam para páginas do Microsoft Learn. Nenhuma funcionalidade, licença ou integração foi inventada.
+Os dados ficam em `js/data/challenges-*.js`: contexto, problema, objetivo, seis pistas, três alternativas com explicação, resultado, justificativa, aprendizado e a solução Microsoft com produtos, funcionamento, complexidade, critérios, benefícios, segurança, cuidados, fluxo de seis passos e referências.

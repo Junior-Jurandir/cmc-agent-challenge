@@ -1,0 +1,9 @@
+{
+  "name": "cmc-agent-challenge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "checar": "node tools/checar-desafios.mjs",
+    "offline": "node tools/gerar-offline.mjs"
+  }
+}

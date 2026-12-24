@@ -1,103 +1,46 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CMC Agent Challenge · Cada desafio tem uma solução</title>
-<meta name="description" content="Simulador corporativo 3D isométrico: consultor de transformação digital resolve 21 desafios com soluções Microsoft.">
-<meta name="theme-color" content="#0b1e3a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1e3a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='bold' fill='%23facc15' text-anchor='middle'%3ECMC%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<meta charset="utf-8">
+<title>CMC Agent Challenge</title>
+<meta name="claude:search" content="Jogo de simulação corporativa em 3D isométrico, em português. A pessoa explora um prédio de sete andares, conversa com funcionários animados, investiga 21 desafios de negócio e escolhe a melhor abordagem com IA, conhecendo depois a arquitetura Microsoft de cada solução. Tem pontuação, conquistas e modo apresentador para workshops. Lembra jogos sociais de gerenciamento em miniatura.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317324d'/%3E%3Cpath d='M8 25V9l8-4 8 4v16z' fill='%23ffc62b'/%3E%3Cpath d='M12 13h3v3h-3zM17 13h3v3h-3zM12 18h3v3h-3zM17 18h3v3h-3z' fill='%2317324d'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#a5dbe6">
+<!-- arquivo-local -->
+<script>/* Módulos não carregam por duplo clique: nesse caso, abre a versão de arquivo único */ if (location.protocol === 'file:') location.replace('cmc-agent-challenge-offline.html');</script>
+<!-- /arquivo-local -->
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header class="hud">
-  <div class="brand"><strong>CMC</strong> Agent Challenge <span class="slogan">Cada desafio tem uma solução. Você sabe escolher a certa?</span></div>
-  <div class="hud-stats">
-    <span id="player-name">Consultor</span>
-    <span id="player-rank">Estagiário de transformação</span>
-    <span id="player-score">0 pts</span>
-    <span id="dept-label">Prédio CMC</span>
-  </div>
-  <div class="progress"><div id="progress-fill"></div><span id="progress-text">0/21 desafios · 0%</span></div>
-  <nav class="hud-actions">
-    <button id="btn-building" class="btn">🏢 Prédio</button>
-    <button id="btn-presenter" class="btn">🎤 Apresentador</button>
-    <button id="btn-sound" class="btn">Som: on</button>
-    <button id="btn-fullscreen" class="btn">⛶ Tela cheia</button>
-    <button id="btn-settings" class="btn">⚙️ Ajustes</button>
-  </nav>
+<body class="loading">
+<canvas id="scene" aria-label="Cenário 3D da CMC Corporation"></canvas>
+<div id="tags"></div>
+
+<header id="hud" hidden>
+  <button id="btnBack" class="btn round" aria-label="Voltar ao prédio" title="Voltar ao prédio (B)"></button>
+  <div id="where"><strong></strong><span></span></div>
+  <div id="blocks" role="img" aria-label="Progresso por departamento"></div>
+  <div id="me"><img alt="" id="meFace"><div><strong></strong><span></span></div></div>
+  <div id="score" title="Pontuação"></div>
+  <button id="btnPres" class="btn round" aria-label="Modo apresentador" title="Modo apresentador (P)"></button>
+  <button id="btnMenu" class="btn round" aria-label="Configurações e conquistas" title="Configurações e conquistas"></button>
 </header>
-<main class="layout">
-  <aside class="sidebar">
-    <h2>Departamentos</h2>
-    <p class="hint">Clique em um andar para entrar na sala. Depois clique no líder do departamento.</p>
-    <div id="dept-list"></div>
-    <div class="zoom"><button id="zoom-out" class="btn small">− Zoom</button><button id="zoom-in" class="btn small">+ Zoom</button></div>
-    <p class="hint small">Mouse e toque funcionam. O prédio usa câmera isométrica fixa, com zoom limitado.</p>
-  </aside>
-  <section class="stage">
-    <div id="scene-container" aria-label="Cena 3D do prédio CMC Corporation"></div>
-    <p id="fallback-note" class="hidden fallback-note">Modo 2.5D ativo: o WebGL ou o Three.js não carregou neste navegador, mas o jogo continua jogável.</p>
-    <div id="celebration" class="hidden celebration"></div>
-    <div id="dialog" class="dialog hidden">
-      <strong id="dialog-name"></strong>
-      <p id="dialog-text"></p>
-      <div id="dialog-actions" class="row"></div>
-      <button id="dialog-close" class="btn ghost small">Fechar</button>
-    </div>
-  </section>
-  <aside id="challenge-panel" class="panel hidden">
-    <div class="panel-head"><h2 id="challenge-title">Desafios</h2><button id="challenge-close" class="btn ghost small">✕</button></div>
-    <p id="challenge-dept" class="muted"></p>
-    <div id="challenge-steps" class="steps"></div>
-    <div id="challenge-list-view">
-      <h3 id="challenge-list-title">Desafios</h3>
-      <div id="challenge-list"></div>
-    </div>
-    <div id="challenge-detail" class="hidden"><div id="challenge-body"></div></div>
-  </aside>
+
+<main id="start">
+  <h1>CMC Agent Challenge</h1>
+  <p class="slogan">Cada desafio tem uma solução. Você sabe escolher a certa?</p>
+  <div id="load"><div class="bar"><i></i></div><p>Montando a empresa</p></div>
+  <form id="startForm" hidden></form>
 </main>
 
-<div id="presenter-panel" class="panel presenter-panel hidden">
-  <div class="panel-head"><h2>Modo apresentador</h2><button id="presenter-close" class="btn ghost small">✕</button></div>
-  <p class="muted">Escolha qualquer desafio direto, revele a resposta ou reinicie. A pontuação fica oculta neste modo.</p>
-  <button id="presenter-fullscreen" class="btn">⛶ Tela cheia</button>
-  <div id="presenter-list"></div>
-</div>
-
-<div id="solution-modal" class="modal hidden"><div class="modal-card">
-  <div class="panel-head"><h2 id="solution-title">Solução Microsoft</h2><button id="solution-close" class="btn ghost small">✕</button></div>
-  <div id="solution-body"></div>
-</div></div>
-
-<div id="final-screen" class="modal hidden"><div class="modal-card">
-  <h2>Empresa transformada!</h2>
-  <p>Você concluiu os 21 desafios da CMC Corporation.</p>
-  <p id="final-score"></p><p id="final-rank"></p>
-  <h3>Conquistas</h3><ul id="final-achievements"></ul>
-  <button id="final-close" class="btn primary">Continuar explorando</button>
-</div></div>
-
-<div id="settings-modal" class="modal hidden"><div class="modal-card">
-  <h2>Ajustes</h2>
-  <label>Nome do jogador <input id="settings-name" type="text" maxlength="30"></label>
-  <div class="row"><button id="settings-save" class="btn primary">Salvar</button><button id="settings-close" class="btn ghost">Fechar</button></div>
-  <button id="settings-reset" class="btn danger">Apagar progresso</button>
-  <p class="muted small">O progresso fica salvo neste navegador (localStorage).</p>
-</div></div>
-
-<div id="start-modal" class="modal"><div class="modal-card">
-  <h2>Bem-vindo à CMC Corporation</h2>
-  <p>Você é o consultor de transformação digital. Entre nos departamentos, converse com os líderes, investigue o problema e escolha a melhor solução.</p>
-  <form id="start-form"><label>Seu nome <input id="start-name" type="text" maxlength="30" placeholder="Ex.: Jurandir" required></label>
-  <button class="btn primary" type="submit">Começar a consultoria</button></form>
-</div></div>
-
-<div id="toast" class="toast hidden"></div>
-<script type="module" src="src/main.js"></script>
+<div id="hint" hidden></div>
+<aside id="notebook" hidden aria-label="Caderno de investigação"></aside>
+<aside id="presenter" hidden aria-label="Painel do apresentador"></aside>
+<section id="dialog" hidden aria-live="polite"></section>
+<div id="tip" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal" hidden></div>
+<noscript><p style="padding:24px">Este jogo precisa de JavaScript para funcionar.</p></noscript>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

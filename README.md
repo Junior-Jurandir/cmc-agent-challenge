@@ -1,14 +1,16 @@
 # CMC Agent Challenge
 
-Simulador corporativo 3D isométrico. Você é um consultor de transformação digital na CMC Corporation, uma empresa fictícia com sete departamentos. Entre nas salas, converse com os líderes, investigue cada problema e escolha a melhor solução. A arquitetura Microsoft só é revelada depois da sua decisão.
+Simulador corporativo 3D isométrico. Você é um consultor de transformação digital na CMC Corporation, uma empresa fictícia com sete departamentos. Entre nas salas, converse com as pessoas, investigue cada problema e escolha a melhor abordagem. A arquitetura Microsoft só é revelada depois da sua decisão.
 
 Slogan: **Cada desafio tem uma solução. Você sabe escolher a certa?**
 
+![Abertura do jogo, com o prédio de sete andares](docs/img/abertura.jpg)
+
 ## Como rodar
 
-Opção 1, a mais simples: abra o arquivo `index.html` no navegador.
+**Mais simples:** abra `cmc-agent-challenge-offline.html` com dois cliques. É o jogo inteiro em um único arquivo e funciona sem internet, ideal para workshops. Abrir o `index.html` com dois cliques leva para esse mesmo arquivo.
 
-Opção 2, servidor local (recomendado, evita bloqueios de módulo):
+**Para desenvolver:** use um servidor local, porque o navegador não carrega módulos JavaScript direto do disco.
 
 ```bash
 python3 -m http.server 8000
@@ -16,19 +18,31 @@ python3 -m http.server 8000
 
 Depois abra `http://localhost:8000`.
 
-Requisito: navegador moderno com WebGL. Se o WebGL ou o Three.js (CDN) falhar, o jogo abre em modo 2.5D em Canvas e continua jogável.
+O jogo pede um navegador moderno. Sem WebGL, ele troca sozinho para uma versão simplificada em Canvas e continua completo.
 
 ## Como jogar
 
-1. Digite seu nome na abertura.
-2. Clique em um andar na lista de departamentos ou no prédio 3D.
-3. Dentro da sala, clique no líder do departamento (ele tem um distintivo dourado).
-4. Siga o fluxo de cada desafio:
-   - **1. Conversar:** entenda o contexto, o problema e o objetivo.
-   - **2. Investigar:** leia os quatro cartões (processo atual, dificuldades, sistemas, dados e restrições).
-   - **3. Decidir:** escolha entre três abordagens. O nome da ferramenta Microsoft não aparece antes da escolha.
-   - **4. Aprender:** veja o resultado, a justificativa e a solução recomendada.
-5. Depois de resolver, clique em **Visualizar solução Microsoft** para ver produtos, fluxo da arquitetura, benefícios, segurança e referências oficiais.
+1. Digite seu nome e escolha seu consultor.
+2. Clique em um andar do prédio.
+3. Procure quem tem o sinal amarelo: é a pessoa responsável pelos desafios da sala.
+4. Siga as quatro etapas de cada desafio:
+   - **Conversar:** entenda o contexto.
+   - **Investigar:** siga as lupas azuis e reúna pistas com pessoas e objetos (processo atual, dificuldades, sistemas, dados, restrições e objetivos). Com quatro das seis pistas, você já pode propor uma solução.
+   - **Decidir:** compare três abordagens. Nenhuma cita a ferramenta Microsoft.
+   - **Aprender:** veja o resultado, a justificativa e a comparação das três propostas.
+5. Clique em **Visualizar solução Microsoft** para ver o diagrama animado, os produtos, a segurança, os cuidados e as referências oficiais.
+
+![Investigação em andamento na sala de TI](docs/img/investigacao.jpg)
+
+### Atalhos
+
+| Tecla | Ação |
+| --- | --- |
+| 1 a 7 | Ir para um andar |
+| B | Voltar ao prédio |
+| C | Abrir ou fechar o caderno |
+| P | Ligar o modo apresentador |
+| F | Tela cheia |
 
 ## Pontuação
 
@@ -40,59 +54,59 @@ Requisito: navegador moderno com WebGL. Se o WebGL ou o Three.js (CDN) falhar, o
 | Departamento concluído | 150 |
 | Empresa concluída (21 desafios) | 500 |
 
-Não há pontos repetidos para um desafio já resolvido. O progresso fica salvo no navegador (localStorage). Ao concluir um departamento, o andar muda de cor, o painel passa a mostrar indicador positivo e há uma celebração. Ao concluir os 21 desafios, abre a tela final com pontuação, classificação e conquistas.
+O máximo é 3.650 pontos. Um desafio resolvido não pontua de novo. O progresso fica salvo somente no navegador (localStorage).
 
-Classificações: Estagiário de transformação, Analista júnior, Consultor, Consultor sênior, Especialista em agentes, Consultor CMC.
+Classificações: Observador digital, Analista de processos, Consultor de IA, Arquiteto de soluções e Estrategista agêntico.
 
 ## Modo apresentador
 
-Clique em **Apresentador** no topo. Nesse modo você pode:
+Feito para workshops e demonstrações comerciais. Ele usa um progresso separado, então apresentar não altera os pontos de ninguém.
 
 - Abrir qualquer departamento e qualquer desafio direto.
-- Revelar a resposta correta antes de decidir.
-- Reiniciar um desafio.
+- Mostrar as alternativas, revelar a resposta e reiniciar um desafio.
 - Mostrar a arquitetura Microsoft.
-- Esconder a pontuação.
-- Alternar para tela cheia.
+- Esconder a pontuação e usar a tela cheia.
+- Alternar para a empresa já evoluída, para comparar antes e depois.
 
-É o modo feito para workshops e demonstrações comerciais, sem exigir concluir os desafios em ordem.
+Com o painel aberto e um desafio escolhido: **D** mostra as alternativas, **R** revela, **A** abre a arquitetura e **Z** reinicia.
+
+![Solução Microsoft com o diagrama em raias](docs/img/arquitetura.jpg)
 
 ## Estrutura
 
 ```text
-index.html          Página principal e HUD
-styles.css          Visual do jogo e dos painéis
-src/
-  main.js           Entrada, Three.js e fallback 2.5D
-  building.js       Prédio de 7 andares e salas internas
-  departments.js    Mobília e nomes dos NPCs por departamento
-  npcs.js           NPCs low-poly e máquina de estados
-  challenges.js     Os 21 desafios e as arquiteturas Microsoft
-  game.js           Estado, pontuação, conquistas e save
-  ui.js             HUD, diálogos e fluxo de investigação
-  presenter.js      Modo apresentador
-  audio.js          Sons sintetizados com WebAudio
-docs/
-  ARCHITECTURE.md   Arquitetura técnica
-  GAME_DESIGN.md    Design do jogo e gamificação
-  CHALLENGES.md     Tabela dos 21 desafios
+index.html                          Página e estrutura da interface
+cmc-agent-challenge-offline.html    Jogo inteiro em um arquivo (gerado)
+css/style.css                       Visual da interface
+fonts/                              Baloo 2 e Figtree
+js/
+  main.js                           Partida e escolha do motor gráfico
+  core/                             Estado, pontuação, som e utilitários
+  data/                             Os 21 desafios, departamentos e referências
+  ui/                               Diálogos, decisão, arquitetura e apresentador
+  world/                            Cena 3D, salas, personagens e navegação
+  vendor/                           Three.js 0.180
+tools/                              Geração do arquivo offline e checagem
+docs/                               Arquitetura, design e lista dos desafios
+```
+
+## Alterar o conteúdo
+
+Os textos dos desafios ficam em `js/data/`. Depois de editar:
+
+```bash
+node tools/checar-desafios.mjs   # confere se os 21 desafios estão completos
+node tools/gerar-offline.mjs     # atualiza o arquivo offline (precisa de internet na primeira vez)
 ```
 
 ## Tecnologias
 
-- HTML5, CSS3, JavaScript ES6+ com módulos.
-- Three.js (CDN, versão 0.160.0) para o 3D, com fallback 2.5D em Canvas.
-- WebAudio para sons sintetizados, sem arquivos de áudio.
-- Sem build, sem dependências instaladas e sem backend.
-
-## Os 21 desafios
-
-Três por departamento: TI (suporte inteligente, automação de solicitações, investigação de incidentes), RH (políticas internas, onboarding, desenvolvimento), Financeiro (despesas, cobrança, fechamento), Marketing (produção, monitoramento, inteligência competitiva), Pré-vendas (descoberta técnica, arquitetura, demonstrações), Comercial (preparação de reuniões, oportunidades, propostas) e Diretoria (briefing executivo, indicadores, riscos). O resumo completo está em `docs/CHALLENGES.md`.
+HTML5, CSS3, JavaScript em módulos, Three.js e Web Audio. O jogo não precisa de build nem de backend, e não carrega nada de terceiros.
 
 ## Referências Microsoft
 
-As soluções usam apenas o ecossistema Microsoft documentado: Microsoft 365 Copilot, Agent Builder, Microsoft Copilot Studio, Agent Flows, Power Automate, Microsoft Graph, SharePoint, Dataverse, Microsoft Foundry e Agent 365. Cada solução no jogo traz links para o Microsoft Learn. Nenhuma funcionalidade, licença ou integração foi inventada. Os benefícios descritos são esperados, não resultados garantidos.
+As arquiteturas foram conferidas no Microsoft Learn em dezembro de 2026, e cada solução traz os links usados. São representações conceituais, para ensino: o jogo não se conecta a serviços reais. Recursos, disponibilidade e licenciamento mudam com frequência, então confirme na documentação antes de propor a um cliente. Os benefícios descritos são esperados, não resultados medidos.
 
-## Identidade visual
+## Identidade visual e licenças de terceiros
 
-Identidade original, criada para este jogo. Não usa personagens, mobiliário, marcas ou outros elementos do Habbo Hotel ou de qualquer outro jogo.
+Personagens, mobiliário e cenários são originais, criados para este jogo. O Three.js usa licença MIT. As fontes Baloo 2 e Figtree usam a SIL Open Font License. Os textos das licenças estão junto dos arquivos.
