@@ -18,4 +18,14 @@ export const NPC_NAMES = {
   com:[['Fernanda Rocha','Gerente Comercial'],['André Barbosa','Vendedor'],['Tatiana Lopes','Executiva de Contas'],['Vitor Cardoso','Vendedor'],['Natália Farias','Analista Comercial']],
   dir:[['Ricardo Duarte','Diretor Executivo'],['Eduardo Sampaio','Diretor Financeiro'],['Cláudia Menezes','Diretora de Operações'],['Sérgio Lacerda','Diretor Comercial']],
 };
+// Decoração extra por sala (não clicável, não muda o jogo): armários, quadros e estantes junto às paredes.
+export const ROOM_DECOR = {
+  ti: [['cabinet', -4.9, 2.4], ['shelf', 4.9, -2.6], ['whiteboard', 4.9, 1.2]],
+  rh: [['bookshelf', -4.9, -2.6], ['cabinet', 4.9, -2.6], ['whiteboard', -4.9, 2.4]],
+  fin: [['bookshelf', 4.9, -2.6], ['cabinet', -4.9, 2.4], ['shelf', 4.9, 2.4]],
+  mkt: [['whiteboard', 4.9, -2.6], ['bookshelf', -4.9, -2.6], ['cabinet', 4.9, 2.4]],
+  pre: [['whiteboard', 4.9, -2.6], ['cabinet', -4.9, 2.4], ['shelf', -4.9, -2.6]],
+  com: [['bookshelf', -4.9, -2.6], ['whiteboard', 4.9, -2.6], ['cabinet', -4.9, 2.4]],
+  dir: [['bookshelf', -4.9, -2.6], ['bookshelf', 4.9, -2.6], ['cabinet', -4.9, 2.4]],
+};
 export function deptById(id){ return DEPARTMENTS.find(d=>d.id===id); }
