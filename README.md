@@ -6,9 +6,9 @@ Slogan: **Cada desafio tem uma solução. Você sabe escolher a certa?**
 
 ## Como rodar
 
-Opção 1, a mais simples: abra o arquivo `index.html` no navegador.
+Opção 1, a mais simples: abra o arquivo `index.html` no navegador. Ele é um arquivo único e autocontido, com o Three.js embutido, então não precisa de servidor nem de internet para o 3D (só as fontes do Google, que são opcionais).
 
-Opção 2, servidor local (recomendado, evita bloqueios de módulo):
+Opção 2, servidor local:
 
 ```bash
 python3 -m http.server 8000
@@ -16,7 +16,7 @@ python3 -m http.server 8000
 
 Depois abra `http://localhost:8000`.
 
-Requisito: navegador moderno com WebGL. Se o WebGL ou o Three.js (CDN) falhar, o jogo abre em modo 2.5D em Canvas e continua jogável.
+Requisito: navegador moderno com WebGL. Se o WebGL falhar, o jogo abre em modo 2.5D em Canvas e continua jogável.
 
 ## Como jogar
 
@@ -40,7 +40,7 @@ Requisito: navegador moderno com WebGL. Se o WebGL ou o Three.js (CDN) falhar, o
 | Departamento concluído | 150 |
 | Empresa concluída (21 desafios) | 500 |
 
-Não há pontos repetidos para um desafio já resolvido. O progresso fica salvo no navegador (localStorage). Ao concluir um departamento, o andar muda de cor, o painel passa a mostrar indicador positivo e há uma celebração. Ao concluir os 21 desafios, abre a tela final com pontuação, classificação e conquistas.
+Não há pontos repetidos para um desafio já resolvido. Nesta versão de arquivo único, o progresso fica na sessão do navegador e pode ser baixado em JSON nos ajustes. Ao concluir um departamento, o andar muda de cor, o painel passa a mostrar indicador positivo e há uma celebração. Ao concluir os 21 desafios, abre a tela final com pontuação, classificação e conquistas.
 
 Classificações: Estagiário de transformação, Analista júnior, Consultor, Consultor sênior, Especialista em agentes, Consultor CMC.
 
@@ -60,9 +60,9 @@ Clique em **Apresentador** no topo. Nesse modo você pode:
 ## Estrutura
 
 ```text
-index.html          Página principal e HUD
-styles.css          Visual do jogo e dos painéis
-src/
+index.html          O jogo completo em arquivo único (Three.js embutido)
+styles.css          Visual da versão modular anterior, mantido no repositório
+src/                Código da versão modular anterior, mantido no repositório
   main.js           Entrada, Three.js e fallback 2.5D
   building.js       Prédio de 7 andares e salas internas
   departments.js    Mobília e nomes dos NPCs por departamento
@@ -80,8 +80,8 @@ docs/
 
 ## Tecnologias
 
-- HTML5, CSS3, JavaScript ES6+ com módulos.
-- Three.js (CDN, versão 0.160.0) para o 3D, com fallback 2.5D em Canvas.
+- HTML5, CSS3, JavaScript ES6+.
+- Three.js embutido no `index.html` para o 3D, com fallback 2.5D em Canvas.
 - WebAudio para sons sintetizados, sem arquivos de áudio.
 - Sem build, sem dependências instaladas e sem backend.
 
